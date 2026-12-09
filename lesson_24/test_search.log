@@ -1,0 +1,8 @@
+2026-11-29 19:10:06,672 - INFO - Авторизація успішна
+2026-11-29 19:10:06,674 - INFO - Отримали сесію
+2026-11-29 19:10:06,683 - INFO - sort_by price, limit 5, total 5
+2026-11-29 19:10:06,693 - INFO - sort_by year, limit 3, total 3
+2026-11-29 19:10:06,702 - INFO - sort_by engine_volume, limit 6, total 6
+2026-11-29 19:10:06,709 - INFO - sort_by brand, limit 4, total 4
+2026-11-29 19:10:06,718 - INFO - sort_by price, limit 1, total 1
+2026-11-29 19:10:06,726 - INFO - sort_by year, limit 30, total 25
