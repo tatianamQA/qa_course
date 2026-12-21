@@ -1,0 +1,50 @@
+pipeline {
+    agent any
+    environment {
+        DB_HOST = 'hw29_postgres'
+    }
+    triggers {
+        pollSCM('H/2 * * * *')
+    }
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Install') {
+            steps {
+                sh '''
+                    python3 -m venv venv
+                    venv/bin/pip install -r lesson_31/requirements.txt
+                '''
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh 'venv/bin/python -m pytest lesson_31 -v --junitxml=report.xml'
+            }
+        }
+    }
+
+    post {
+        always {
+            script {
+                def tests = junit 'report.xml'
+
+                mail to: 'InsertYour@Mail.Here',
+                     subject: "Jenkins: ${env.JOB_NAME} #${env.BUILD_NUMBER} - ${currentBuild.currentResult}",
+                     body: """Результат білда: ${currentBuild.currentResult}
+
+Всього тестів: ${tests.totalCount}
+Успішних: ${tests.passCount}
+Впало: ${tests.failCount}
+Пропущено: ${tests.skipCount}
+
+Детальніше: ${env.BUILD_URL}"""
+            }
+        }
+    }
+}
