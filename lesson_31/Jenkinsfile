@@ -31,7 +31,20 @@ pipeline {
 
     post {
         always {
-            junit 'report.xml'
+            script {
+                def tests = junit 'report.xml'
+
+                mail to: 'InsertYour@Mail.Here',
+                     subject: "Jenkins: ${env.JOB_NAME} #${env.BUILD_NUMBER} - ${currentBuild.currentResult}",
+                     body: """Результат білда: ${currentBuild.currentResult}
+
+Всього тестів: ${tests.totalCount}
+Успішних: ${tests.passCount}
+Впало: ${tests.failCount}
+Пропущено: ${tests.skipCount}
+
+Детальніше: ${env.BUILD_URL}"""
+            }
         }
     }
 }
